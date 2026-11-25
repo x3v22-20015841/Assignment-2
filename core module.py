@@ -1,0 +1,106 @@
+import random
+import pandas as pd
+import os
+
+Inventory = "Book Inventory.xlsx"
+def Load_Books():
+    if os.path.exists(Inventory):
+        return pd.read_excel(Inventory)
+    return pd.DataFrame(
+            columns=["Title", "Author", "Format", "Box Set?", "Series Title",
+                     "Age", "Genre", "Location", "Last read/used", "By", "Comment"]
+        )
+
+def Save_Books(books):
+    books.to_excel(Inventory, index=False)
+
+def View_Books(books):
+    print("\nAll Books")
+    print(books.to_string(index=False))
+
+def Add_Book(books):
+    title = input("Enter Book Title: ")
+    author = input("Enter Author Name: ")
+    format = input("Enter Book Format (Hardback, Paperback, Boardbook, etc): ")
+    box_set = input("If Book is part of a Box Set, enter 'Y': ")
+    series_title = input("If Book is part of a series, enter the Series Title: ")
+    age = input("Enter Age Book aimed at: ")
+    genre = input("Enter Book Genre: ")
+    location = input("Enter Book Location: ")
+    last_read = input("When was Book last read (Year)?: ")
+    last_read_by = input("Who read Book last?: ")
+    comment = input("Any additional comments?: ")
+
+    new_book = pd.DataFrame([{
+        "Title": title,
+        "Author": author,
+        "Format": format,
+        "Box Set?": box_set,
+        "Series Title": series_title,
+        "Age": age,
+        "Genre": genre,
+        "Location": location,
+        "Last read/used": last_read,
+        "By": last_read_by,
+        "Comment": comment
+    }])
+    books = pd.concat([books, new_book], ignore_index=True)
+    save_books(books)
+    print("Book added successfully.")
+    return books
+
+def Search_Books(books):
+    search = input("Enter book title or author: ")
+    results = books[
+        books["Title"].astype(str).str.contains(search, case=False, na=False) |
+        books["Author"].astype(str).str.contains(search, case=False, na=False)
+    ]
+    if results.empty:
+        print("No books found.")
+    else:
+        print(results.to_string(index=False))
+
+def Update_Book(books):
+    title = input("Enter Book Title to update: ")
+    matches = books[books["Title"].astype(str) == title]
+    if matches.empty:
+        print("Book not found.")
+        return books
+    index = matches.index[0]
+    title = input("Enter new title: ")
+    author = input("Enter new author: ")
+    format = input("Enter corrected format: ")
+    box_set = input("Is book in a box set?: ")
+    series_title = input("Enter new series title: ")
+    age = input("Enter new age: ")
+    genre = input("Enter new genre: ")
+    location = input("Enter new location: ")
+    last_read = input("What year was the book last read in?: ")
+    last_read_by = input("Who read the book last?: ")
+    comment = input("Any additional comments?: ")
+
+    books.loc[index, "Title"] = title
+    books.loc[index, "Author"] = author
+    books.loc[index, "Format"] = format
+    books.loc[index, "Box Set?"] = box_set
+    books.loc[index, "Series Title"] = series_title
+    books.loc[index, "Age"] = age
+    books.loc[index, "Genre"] = genre
+    books.loc[index, "Location"] = location
+    books.loc[index, "Last read/used"] = last_read
+    books.loc[index, "By"] = last_read_by
+    books.loc[index, "Comment"] = comment
+
+    save_books(books)
+    print("Book updated successfully.")
+    return books
+
+def Remove_Books(books):
+    title = input("Enter Book Title to remove: ")
+    if title not in books["Title"].astype(str).values:
+        print("Book not found.")
+        return books
+    books = books[books["Title"].astype(str) != title]
+    save_books(books)
+    print("Book removed successfully.")
+    return books
