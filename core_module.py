@@ -4,7 +4,7 @@ import os
 import uuid
 
 Inventory = "C:/Users/Student/OneDrive - University of Keele/PGT/Sem 1 Assignments/Programming and Software Engineering/Assignment-2/Book Inventory.xlsx"
-new_id = [str(uuid.uuid4()) for _ in range(1000000)]
+new_id = [str(uuid.uuid4()) for _ in range(1)]
 
 def Load_Books():
     if os.path.exists(Inventory):
@@ -24,6 +24,7 @@ def View_Books(books):
 def Add_Book(books):
     #if new_id not in books["Book ID"].astype(str).values:
         #new_book_id = print("New Book ID: ", new_id)
+    new_book_id = str(uuid.uuid4())
     title = input("Enter Book Title: ")
     author = input("Enter Author Name: ")
     format = input("Enter Book Format (Hardback, Paperback, Boardbook, etc): ")
@@ -37,7 +38,7 @@ def Add_Book(books):
     comment = input("Any additional comments?: ")
 
     new_book = pd.DataFrame([{
-        #"Book ID": new_book_id,
+        "Book ID": new_book_id,
         "Title": title,
         "Author": author,
         "Format": format,
@@ -56,8 +57,9 @@ def Add_Book(books):
     return books
 
 def Search_Books(books):
-    search = input("Enter book title or author: ")
+    search = input("Enter book ID, title or author: ")
     results = books[
+        books["Book ID"].astype(str).str.contains(search, case=False, na=False) |
         books["Title"].astype(str).str.contains(search, case=False, na=False) |
         books["Author"].astype(str).str.contains(search, case=False, na=False)
     ]
@@ -94,7 +96,7 @@ def Update_Book(books):
     books.loc[index, "Age"] = age
     books.loc[index, "Genre"] = genre
     books.loc[index, "Location"] = location
-    books.loc[index, "Last read/used"] = last_read
+    books.loc[index, "Last read/used"] = last_read  #For some reason, update is having a problem here, upon trying to save the update
     books.loc[index, "By"] = last_read_by
     books.loc[index, "Comment"] = comment
 
