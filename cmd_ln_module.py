@@ -1,7 +1,7 @@
-import core_module
+import core_module as cm
 
 def main():
-    books = Load_Books()
+    books = cm.Load_Books()
     while True:
         print("\n====================================")
         print("  HOME LIBRARY MANAGEMENT SYSTEM")
@@ -15,15 +15,15 @@ def main():
         print("====================================")
         choice = input("Please select as option: ")
         if choice == "1":
-            View_Books(books)
+            cm.View_Books(books)
         elif choice == "2":
-            books = Add_Book(books)
+            books = cm.Add_Book(books)
         elif choice == "3":
-            Search_Book(books)
+            cm.Search_Books(books)
         elif choice == "4":
-            books = Update_Book(books)
+            books = cm.Update_Book(books)
         elif choice == "5":
-            books = Remove_Book(books)
+            books = cm.Remove_Book(books)
         elif choice == "6":
             print("Thank you for using the Home Library Management System!")
             break

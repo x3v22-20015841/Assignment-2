@@ -3,8 +3,8 @@ import pandas as pd
 import os
 import uuid
 
-Inventory = "Book Inventory.xlsx"
-new_id = [str(uuid.uuid4()) for _ in range(1)]
+Inventory = "C:/Users/Student/OneDrive - University of Keele/PGT/Sem 1 Assignments/Programming and Software Engineering/Assignment-2/Book Inventory.xlsx"
+new_id = [str(uuid.uuid4()) for _ in range(1000000)]
 
 def Load_Books():
     if os.path.exists(Inventory):
@@ -22,7 +22,8 @@ def View_Books(books):
     print(books.to_string(index=False))
 
 def Add_Book(books):
-    book_id = print("New Book ID: ", new_id if new_id not in books["Book ID"].astype(str).values else new_id)
+    #if new_id not in books["Book ID"].astype(str).values:
+        #new_book_id = print("New Book ID: ", new_id)
     title = input("Enter Book Title: ")
     author = input("Enter Author Name: ")
     format = input("Enter Book Format (Hardback, Paperback, Boardbook, etc): ")
@@ -36,7 +37,7 @@ def Add_Book(books):
     comment = input("Any additional comments?: ")
 
     new_book = pd.DataFrame([{
-        "Book ID": book_id,
+        #"Book ID": new_book_id,
         "Title": title,
         "Author": author,
         "Format": format,
@@ -101,7 +102,7 @@ def Update_Book(books):
     print("Book updated successfully.")
     return books
 
-def Remove_Books(books):
+def Remove_Book(books):
     book_id = input("Enter Book ID to remove: ")
     if book_id not in books["Book ID"].astype(str).values:
         print("Book not found.")
