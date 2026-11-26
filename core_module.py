@@ -1,13 +1,16 @@
 import random
 import pandas as pd
 import os
+import uuid
 
 Inventory = "Book Inventory.xlsx"
+new_id = [str(uuid.uuid4()) for _ in range(1)]
+
 def Load_Books():
     if os.path.exists(Inventory):
         return pd.read_excel(Inventory)
     return pd.DataFrame(
-            columns=["Title", "Author", "Format", "Box Set?", "Series Title",
+            columns=["Book ID", "Title", "Author", "Format", "Box Set?", "Series Title",
                      "Age", "Genre", "Location", "Last read/used", "By", "Comment"]
         )
 
@@ -19,6 +22,7 @@ def View_Books(books):
     print(books.to_string(index=False))
 
 def Add_Book(books):
+    book_id = print("New Book ID: ", new_id if new_id not in books["Book ID"].astype(str).values else new_id)
     title = input("Enter Book Title: ")
     author = input("Enter Author Name: ")
     format = input("Enter Book Format (Hardback, Paperback, Boardbook, etc): ")
@@ -32,6 +36,7 @@ def Add_Book(books):
     comment = input("Any additional comments?: ")
 
     new_book = pd.DataFrame([{
+        "Book ID": book_id,
         "Title": title,
         "Author": author,
         "Format": format,
@@ -45,7 +50,7 @@ def Add_Book(books):
         "Comment": comment
     }])
     books = pd.concat([books, new_book], ignore_index=True)
-    save_books(books)
+    Save_Books(books)
     print("Book added successfully.")
     return books
 
@@ -61,8 +66,8 @@ def Search_Books(books):
         print(results.to_string(index=False))
 
 def Update_Book(books):
-    title = input("Enter Book Title to update: ")
-    matches = books[books["Title"].astype(str) == title]
+    book_id = input("Enter Book ID to update: ")
+    matches = books[books["Book ID"].astype(str) == book_id]
     if matches.empty:
         print("Book not found.")
         return books
@@ -79,6 +84,7 @@ def Update_Book(books):
     last_read_by = input("Who read the book last?: ")
     comment = input("Any additional comments?: ")
 
+    books.loc[index, "Book ID"] = book_id
     books.loc[index, "Title"] = title
     books.loc[index, "Author"] = author
     books.loc[index, "Format"] = format
@@ -91,16 +97,16 @@ def Update_Book(books):
     books.loc[index, "By"] = last_read_by
     books.loc[index, "Comment"] = comment
 
-    save_books(books)
+    Save_Books(books)
     print("Book updated successfully.")
     return books
 
 def Remove_Books(books):
-    title = input("Enter Book Title to remove: ")
-    if title not in books["Title"].astype(str).values:
+    book_id = input("Enter Book ID to remove: ")
+    if book_id not in books["Book ID"].astype(str).values:
         print("Book not found.")
         return books
-    books = books[books["Title"].astype(str) != title]
-    save_books(books)
+    books = books[books["Book ID"].astype(str) != book_id]
+    Save_Books(books)
     print("Book removed successfully.")
     return books
