@@ -34,8 +34,6 @@ def Add_Book(books):
     last_read_by = input("Who read Book last?: ")
     comment = input("Any additional comments?: ")
 
-    int(last_read)
-
     new_book = pd.DataFrame([{
         "Book ID": new_book_id,
         "Title": title,
@@ -87,8 +85,6 @@ def Update_Book(books):
     last_read_by = input("Who read the book last?: ")
     comment = input("Any additional comments?: ")
 
-    int(last_read)
-
     books.loc[index, "Book ID"] = book_id
     books.loc[index, "Title"] = title
     books.loc[index, "Author"] = author
@@ -98,7 +94,7 @@ def Update_Book(books):
     books.loc[index, "Age"] = age
     books.loc[index, "Genre"] = genre
     books.loc[index, "Location"] = location
-    books.loc[index, "Last read /used"] = last_read  #For some reason, update is having a problem here, upon trying to save the update
+    books.loc[index, "Last read /used"] = last_read
     books.loc[index, "By"] = last_read_by
     books.loc[index, "Comment"] = comment
 
