@@ -1,113 +1,96 @@
-import random
+#No GenAI has been used in the development of this code.
 import pandas as pd
 import os
 import uuid
 
 Inventory = "C:/Users/Student/OneDrive - University of Keele/PGT/Sem 1 Assignments/Programming and Software Engineering/Assignment-2/Book Inventory.xlsx"
 
+COLUMNS = [
+    "Book ID",
+    "Title",
+    "Author",
+    "Format",
+    "Box Set?",
+    "Series Title",
+    "Age",
+    "Genre",
+    "Location",
+    "Last read /used",
+    "By",
+    "Comment"
+    ]
+
 def Load_Books():
     if os.path.exists(Inventory):
-        return pd.read_excel(Inventory)
-    return pd.DataFrame(
-            columns=["Book ID", "Title", "Author", "Format", "Box Set?", "Series Title",
-                     "Age", "Genre", "Location", "Last read /used", "By", "Comment"]
-        )
+        books = pd.read_excel(Inventory)
+        for column in COLUMNS:
+            if column not in books.columns:
+                books[column] = ""
+        return books[COLUMNS]
+    return pd.DataFrame(columns=COLUMNS)
 
 def Save_Books(books):
     books.to_excel(Inventory, index=False)
 
 def View_Books(books):
-    print("\nAll Books")
-    print(books.to_string(index=False))
+    return books.copy()
 
-def Add_Book(books):
-    new_book_id = str(uuid.uuid4())
-    title = input("Enter Book Title: ")
-    author = input("Enter Author Name: ")
-    format = input("Enter Book Format (Hardback, Paperback, Boardbook, etc): ")
-    box_set = input("If Book is part of a Box Set, enter 'Y': ")
-    series_title = input("If Book is part of a series, enter the Series Title: ")
-    age = input("Enter Age Book aimed at: ")
-    genre = input("Enter Book Genre: ")
-    location = input("Enter Book Location: ")
-    last_read = input("When was Book last read (Year)?: ")
-    last_read_by = input("Who read Book last?: ")
-    comment = input("Any additional comments?: ")
-
-    new_book = pd.DataFrame([{
-        "Book ID": new_book_id,
-        "Title": title,
-        "Author": author,
-        "Format": format,
-        "Box Set?": box_set,
-        "Series Title": series_title,
-        "Age": age,
-        "Genre": genre,
-        "Location": location,
-        "Last read /used": last_read,
-        "By": last_read_by,
-        "Comment": comment
-    }])
+def Add_Book(books, book_details):
+    new_book = {
+        "Book ID": str(uuid.uuid4()),
+        "Title": book_details.get("Title", ""),
+        "Author": book_details.get("Author", ""),
+        "Format": book_details.get("Format", ""),
+        "Box Set?": book_details.get("Box Set?", ""),
+        "Series Title": book_details.get("Series Title", ""),
+        "Age": book_details.get("Age", ""),
+        "Genre": book_details.get("Genre", ""),
+        "Location": book_details.get("Location", ""),
+        "Last read /used": book_details.get("Last read /used", ""),
+        "By": book_details.get("By", ""),
+        "Comment": book_details.get("Comment", "")
+    }
+    new_book = pd.DataFrame([new_book])
     books = pd.concat([books, new_book], ignore_index=True)
+
     Save_Books(books)
-    print("Book added successfully.")
     return books
 
-def Search_Books(books):
-    search = input("Enter book ID, title, author or series title: ")
-    results = books[
-        books["Book ID"].astype(str).str.contains(search, case=False, na=False) |
-        books["Title"].astype(str).str.contains(search, case=False, na=False) |
-        books["Author"].astype(str).str.contains(search, case=False, na=False) |
-        books["Series Title"].astype(str).str.contains(search, case=False, na=False)
+def Search_Books(books, search_term):
+    search_columns = [
+        "Book ID",
+        "Title",
+        "Author",
+        "Series Title"
     ]
-    if results.empty:
-        print("No books found.")
-    else:
-        print(results.to_string(index=False))
+    
+    matches = pd.Series(False, index=books.index)
 
-def Update_Book(books):
-    book_id = input("Enter Book ID to update: ")
-    matches = books[books["Book ID"].astype(str) == book_id]
+    for column in search_columns:
+        matches = matches | books[column].astype(str).str.contains(
+            search_term,
+            case=False,
+            na=False,
+            regex=False
+        )
+    return books[matches].copy()
+
+def Update_Book(books, book_id, updated_details):
+    matches = books[books["Book ID"].astype(str) == str(book_id)]
     if matches.empty:
-        print("Book not found.")
         return books
+    
     index = matches.index[0]
-    title = input("Enter new title: ")
-    author = input("Enter new author: ")
-    format = input("Enter corrected format: ")
-    box_set = input("Is book in a box set?: ")
-    series_title = input("Enter new series title: ")
-    age = input("Enter new age: ")
-    genre = input("Enter new genre: ")
-    location = input("Enter new location: ")
-    last_read = input("What year was the book last read in?: ")
-    last_read_by = input("Who read the book last?: ")
-    comment = input("Any additional comments?: ")
 
-    books.loc[index, "Book ID"] = book_id
-    books.loc[index, "Title"] = title
-    books.loc[index, "Author"] = author
-    books.loc[index, "Format"] = format
-    books.loc[index, "Box Set?"] = box_set
-    books.loc[index, "Series Title"] = series_title
-    books.loc[index, "Age"] = age
-    books.loc[index, "Genre"] = genre
-    books.loc[index, "Location"] = location
-    books.loc[index, "Last read /used"] = last_read
-    books.loc[index, "By"] = last_read_by
-    books.loc[index, "Comment"] = comment
+    for column in COLUMNS:
+        if column != "Book ID" and column in updated_details:
+            books.loc[index, column] = updated_details[column]
 
     Save_Books(books)
-    print("Book updated successfully.")
     return books
 
-def Remove_Book(books):
-    book_id = input("Enter Book ID to remove: ")
-    if book_id not in books["Book ID"].astype(str).values:
-        print("Book not found.")
-        return books
-    books = books[books["Book ID"].astype(str) != book_id]
+def Remove_Book(books, book_id):
+    books = books[books["Book ID"].astype(str) != str(book_id)].copy()
+
     Save_Books(books)
-    print("Book removed successfully.")
     return books
