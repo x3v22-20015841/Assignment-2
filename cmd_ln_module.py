@@ -1,3 +1,4 @@
+#No GenAI has been used in the development of this code.
 import core_module as cm
 
 def main():
