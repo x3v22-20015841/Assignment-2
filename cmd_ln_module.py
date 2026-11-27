@@ -16,15 +16,58 @@ def main():
         print("====================================")
         choice = input("Please select an option: ")
         if choice == "1":
-            cm.View_Books(books)
+            results = cm.View_Books(books)
+            print(results.to_string(index=False))
         elif choice == "2":
-            books = cm.Add_Book(books)
+            book_details = {
+                "Title": input("Enter Book Title: "),
+                "Author": input("Enter Author Name: "),
+                "Format": input("Enter Book Format (Hardback, Paperback, Boardbook, etc): "),
+                "Box Set?": input("If Book is part of a Box Set, enter 'Y': "),
+                "Series Title": input("If Book is part of a series, enter the Series Title: "),
+                "Age": input("Enter Age-Group Book aimed at: "),
+                "Genre": input("Enter Book Genre: "),
+                "Location": input("Enter Book Location: "),
+                "Last read /used": input("When was Book last read (Year)?: "),
+                "By": input("Who read Book last?: "),
+                "Comment": input("Any additional comments?: ")
+            }
+            books = cm.Add_Book(books, book_details)
+            print("Book added successfully.")
         elif choice == "3":
-            cm.Search_Books(books)
+            search_term = input("Enter book ID, title, author or series title: ")
+            results = cm.Search_Books(books, search_term)
+            if results.empty:
+                print("No books found.")
+            else:
+                print(results.to_string(index=False))
         elif choice == "4":
-            books = cm.Update_Book(books)
+            book_id = input("Enter Book ID to update: ")
+            if book_id not in books["Book ID"].astype(str).values:
+                print("Book not found.")
+            else:
+                updated_details = {
+                    "Title": input("Enter corrected title: "),
+                    "Author": input("Enter corrected author: "),
+                    "Format": input("Enter corrected format: "),
+                    "Box Set?": input("Enter 'Y' if book is in a box set: "),
+                    "Series Title": input("Enter corrected series title: "),
+                    "Age": input("Enter corrected age-group: "),
+                    "Genre": input("Enter corrected main genre: "),
+                    "Location": input("Enter updated location: "),
+                    "Last read /used": input("What year was the book last read in?: "),
+                    "By": input("Who read the book last?: "),
+                    "Comment": input("Any additional comments?: ")
+                }
+            books = cm.Update_Book(books, book_id, updated_details)
+            print("Book updated successfully.")
         elif choice == "5":
-            books = cm.Remove_Book(books)
+            book_id = input("Enter Book ID to remove: ")
+            if book_id not in books["Book ID"].astype(str).values:
+                print("Book not found.")
+            else:
+                books = cm.Remove_Book(books, book_id)
+                print("Book removed successfully.")
         elif choice == "6":
             print("Thank you for using the Home Library Management System!")
             break
