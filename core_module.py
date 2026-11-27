@@ -10,7 +10,7 @@ def Load_Books():
         return pd.read_excel(Inventory)
     return pd.DataFrame(
             columns=["Book ID", "Title", "Author", "Format", "Box Set?", "Series Title",
-                     "Age", "Genre", "Location", "Last read/used", "By", "Comment"]
+                     "Age", "Genre", "Location", "Last read /used", "By", "Comment"]
         )
 
 def Save_Books(books):
@@ -46,7 +46,7 @@ def Add_Book(books):
         "Age": age,
         "Genre": genre,
         "Location": location,
-        "Last read/used": last_read,
+        "Last read /used": last_read,
         "By": last_read_by,
         "Comment": comment
     }])
@@ -56,11 +56,12 @@ def Add_Book(books):
     return books
 
 def Search_Books(books):
-    search = input("Enter book ID, title or author: ")
+    search = input("Enter book ID, title, author or series title: ")
     results = books[
         books["Book ID"].astype(str).str.contains(search, case=False, na=False) |
         books["Title"].astype(str).str.contains(search, case=False, na=False) |
-        books["Author"].astype(str).str.contains(search, case=False, na=False)
+        books["Author"].astype(str).str.contains(search, case=False, na=False) |
+        books["Series Title"].astype(str).str.contains(search, case=False, na=False)
     ]
     if results.empty:
         print("No books found.")
@@ -97,7 +98,7 @@ def Update_Book(books):
     books.loc[index, "Age"] = age
     books.loc[index, "Genre"] = genre
     books.loc[index, "Location"] = location
-    books.loc[index, "Last read/used"] = last_read  #For some reason, update is having a problem here, upon trying to save the update
+    books.loc[index, "Last read /used"] = last_read  #For some reason, update is having a problem here, upon trying to save the update
     books.loc[index, "By"] = last_read_by
     books.loc[index, "Comment"] = comment
 
