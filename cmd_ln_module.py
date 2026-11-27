@@ -13,7 +13,7 @@ def main():
         print("5. Remove a Book")
         print("6. Exit")
         print("====================================")
-        choice = input("Please select as option: ")
+        choice = input("Please select an option: ")
         if choice == "1":
             cm.View_Books(books)
         elif choice == "2":

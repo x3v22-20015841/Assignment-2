@@ -4,7 +4,6 @@ import os
 import uuid
 
 Inventory = "C:/Users/Student/OneDrive - University of Keele/PGT/Sem 1 Assignments/Programming and Software Engineering/Assignment-2/Book Inventory.xlsx"
-new_id = [str(uuid.uuid4()) for _ in range(1)]
 
 def Load_Books():
     if os.path.exists(Inventory):
@@ -22,8 +21,6 @@ def View_Books(books):
     print(books.to_string(index=False))
 
 def Add_Book(books):
-    #if new_id not in books["Book ID"].astype(str).values:
-        #new_book_id = print("New Book ID: ", new_id)
     new_book_id = str(uuid.uuid4())
     title = input("Enter Book Title: ")
     author = input("Enter Author Name: ")
@@ -36,6 +33,8 @@ def Add_Book(books):
     last_read = input("When was Book last read (Year)?: ")
     last_read_by = input("Who read Book last?: ")
     comment = input("Any additional comments?: ")
+
+    int(last_read)
 
     new_book = pd.DataFrame([{
         "Book ID": new_book_id,
@@ -86,6 +85,8 @@ def Update_Book(books):
     last_read = input("What year was the book last read in?: ")
     last_read_by = input("Who read the book last?: ")
     comment = input("Any additional comments?: ")
+
+    int(last_read)
 
     books.loc[index, "Book ID"] = book_id
     books.loc[index, "Title"] = title
