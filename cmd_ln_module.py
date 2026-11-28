@@ -33,7 +33,7 @@ def main():
                 "Comment": input("Any additional comments?: ")
             }
             books = cm.Add_Book(books, book_details)
-            print("Book added successfully.")
+            print("\nBook added successfully.")
         elif choice == "3":
             search_term = input("Enter book ID, title, author or series title: ")
             results = cm.Search_Books(books, search_term)
@@ -60,7 +60,7 @@ def main():
                     "Comment": input("Any additional comments?: ")
                 }
             books = cm.Update_Book(books, book_id, updated_details)
-            print("Book updated successfully.")
+            print("\nBook updated successfully.")
         elif choice == "5":
             book_id = input("Enter Book ID to remove: ")
             if book_id not in books["Book ID"].astype(str).values:
