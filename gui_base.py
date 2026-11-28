@@ -1,4 +1,4 @@
-#No GenAI has been used in the creation of this code.
+#No GenAI has been used in the development of this code.
 import core_module as cm
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -24,23 +24,23 @@ class Application(tk.Frame):
         #Main buttons
         tk.Button(
             self, text="View Books", width=15,
-            command=lambda: cm.View_Books(self.books)
+            command=self.view_books
         ).grid(row=1, column=0, padx=5, pady=10)
         tk.Button(
             self, text="Add Book", width=15,
-            command=lambda: cm.Add_Book(self.books)
+            command=self.add_book
         ).grid(row=1, column=1, padx=5, pady=10)
         tk.Button(
             self, text="Search", width=15,
-            command=lambda: cm.Search_Books(self, self.books)
+            command=self.search_book
         ).grid(row=1, column=2, padx=5, pady=10)
         tk.Button(
             self, text="Update Book", width=15,
-            command=lambda: cm.Update_Book(self, self.books)
+            command=self.update_book
         ).grid(row=1, column=3, padx=5, pady=10)
         tk.Button(
             self, text="Remove Book", width=15,
-            command=lambda: cm.Remove_Book(self.books)
+            command=self.remove_book
         ).grid(row=1, column=4, padx=5, pady=10)
         tk.Button(
             self, text="Quit", width=15,
@@ -68,7 +68,7 @@ class Application(tk.Frame):
             show="headings"
         )
         for column in cm.COLUMNS:
-            self.table.heading(column, text="Column")
+            self.table.heading(column, text=column)
             self.table.column(column, width=120)
         scrollbar_y = ttk.Scrollbar(
             table_frame,
@@ -92,27 +92,6 @@ class Application(tk.Frame):
         self.grid_rowconfigure(3, weight=1)
         self.grid_columnconfigure(0, weight=1)
         cm.View_Books(self.books)
-        #self.quitButton = tk.Button(self, text="Quit", bg="light grey",
-            #activebackground="white", command=self.quit, width=12)
-        #self.quitButton.grid(row=0, column=10, sticky=tk.NE)
-        #self.addButton = tk.Button(self, text="Add Book", bg="light grey",
-            #activebackground="white", command=lambda: cm.Add_Book(self.books), width=12)
-        #self.addButton.grid(row=2, column=0, sticky=tk.W)
-        #self.viewButton = tk.Button(self, text="View Books", bg="light grey",
-            #activebackground="white", command=lambda: cm.View_Books(self.books), width=12)
-        #self.viewButton.grid(row=0, column=0, sticky=tk.NW)
-        #self.searchButton = tk.Button(self, text="Search", bg="light grey",
-            #ctivebackground="white", command=lambda: cm.Search_Books(self.books), width=12)
-        #self.searchButton.grid(row=0, column=1, sticky=tk.NW)
-        #self.updateButton = tk.Button(self, text="Update Book", bg="light grey",
-            #activebackground="white", command=lambda: cm.Update_Book(self.books), width=12)
-        #self.updateButton.grid(row=2, column=1, sticky=tk.W)
-        #self.removeButton = tk.Button(self, text="Remove Book", bg="light grey",
-            #activebackground="white", command=lambda: cm.Remove_Book(self.books), width=12)
-        #self.removeButton.grid(row=2, column=2, sticky=tk.W)
-        #self.saveButton = tk.Button(self, text="Save Changes", bg="light grey",
-            #activebackground="white", command=lambda: cm.Save_Books(self.books), width=12)
-        #self.saveButton.grid(row=0, column=2, sticky=tk.NW)
 
     def display_books(self, books):
         for item in self.table.get_children():
@@ -132,7 +111,7 @@ class Application(tk.Frame):
     def book_form(self, window_title, existing_details=None):
         window = tk.Toplevel(self.master)
         window.title(window_title)
-        window_geometry("450x550")
+        window.geometry("450x550")
 
         fields = [
             "Title",
@@ -174,6 +153,116 @@ class Application(tk.Frame):
             entries[field] = entry
         result = {"details": None}
 
-app = Application()
-app.master.title("HOME LIBRARY MANAGEMENT SYSTEM")
-app.mainloop()
+        def save_details():
+            result["details"] = {
+                field: entry.get()
+                for field, entry in entries.items()
+            }
+            window.destroy()
+
+        def cancel_form():
+            window.destroy()
+
+        tk.Button(
+            window,
+            text="Save",
+            command=save_details
+        ).grid(row=len(fields), column=0, pady=15)
+
+        tk.Button(
+            window,
+            text="Cancel",
+            command=cancel_form
+        ).grid(row=len(fields), column=1, pady=15)
+
+        window.transient(self.master)
+        window.grab_set()
+        self.master.wait_window(window)
+
+        return result["details"]
+
+    def add_book(self):
+        book_details = self.book_form("Add New Book")
+        if book_details is not None:
+            self.books = cm.Add_Book(self.books, book_details)
+            self.display_books(self.books)
+
+            messagebox.showinfo(
+                "Success",
+                "Book added successfully."
+            )
+
+    def search_book(self):
+        search_term = self.search_entry.get()
+        results = cm.Search_Books(self.books, search_term)
+        self.display_books(results)
+        if results.empty:
+            messagebox.showinfo(
+                "Search",
+                "No books found."
+            )
+
+    def update_book(self):
+        selected = self.table.selection()
+        if not selected:
+            messagebox.showwarning(
+                "Update Book",
+                "Please select a book to update."
+            )
+            return
+
+        values = self.table.item(selected[0], "values")
+        book_id = values[0]
+
+        matches = self.books[
+            self.books["Book ID"].astype(str) == str(book_id)
+        ]
+        if matches.empty:
+            messagebox.showerror("Error", "Book not found.")
+            return
+
+        existing_details = matches.iloc[0].to_dict()
+
+        updated_details = self.book_form(
+            "Update Book",
+            existing_details
+        )
+        if updated_details is not None:
+            self.books = cm.Update_Book(
+                self.books,
+                book_id,
+                updated_details
+            )
+            self.display_books(self.books)
+            messagebox.showinfo(
+                "Success",
+                "Book updated successfully."
+            )
+
+    def remove_book(self):
+        selected = self.table.selection()
+        if not selected:
+            messagebox.showwarning(
+                "Remove Book",
+                "Please select a book to remove."
+            )
+            return
+
+        values = self.table.item(selected[0], "values")
+        book_id = values[0]
+
+        confirm = messagebox.askyesno(
+            "Confirm Removal",
+            "Are you sure you want to remove this book?"
+        )
+        if confirm:
+            self.books = cm.Remove_Book(self.books, book_id)
+            self.display_books(self.books)
+            messagebox.showinfo(
+                "Success",
+                "Book removed successfully."
+            )
+
+root = tk.Tk()
+app = Application(master=root)
+root.mainloop()
