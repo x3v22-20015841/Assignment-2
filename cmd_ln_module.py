@@ -1,4 +1,6 @@
+#
 #No GenAI has been used in the development of this code.
+#
 import core_module as cm
 
 def main():
@@ -38,13 +40,13 @@ def main():
             search_term = input("Enter book ID, title, author or series title: ")
             results = cm.Search_Books(books, search_term)
             if results.empty:
-                print("No books found.")
+                print("\nNo books found.")
             else:
                 print(results.to_string(index=False))
         elif choice == "4":
             book_id = input("Enter Book ID to update: ")
             if book_id not in books["Book ID"].astype(str).values:
-                print("Book not found.")
+                print("\nBook not found.")
             else:
                 updated_details = {
                     "Title": input("Enter corrected title: "),
@@ -59,12 +61,12 @@ def main():
                     "By": input("Who read the book last?: "),
                     "Comment": input("Any additional comments?: ")
                 }
-            books = cm.Update_Book(books, book_id, updated_details)
-            print("\nBook updated successfully.")
+                books = cm.Update_Book(books, book_id, updated_details)
+                print("\nBook updated successfully.")
         elif choice == "5":
             book_id = input("Enter Book ID to remove: ")
             if book_id not in books["Book ID"].astype(str).values:
-                print("Book not found.")
+                print("\nBook not found.")
             else:
                 books = cm.Remove_Book(books, book_id)
                 print("Book removed successfully.")
@@ -72,7 +74,7 @@ def main():
             print("Thank you for using the Home Library Management System!")
             break
         else:
-            print("Invalid option. Please try again.")
+            print("\nInvalid option. Please try again.")
 
 if __name__ == "__main__":
     main()
