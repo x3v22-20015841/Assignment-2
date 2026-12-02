@@ -3,6 +3,9 @@
 #
 import core_module as cm
 
+#Overall function to allow the text-based application to run within the command line,
+# printing the below menu as a list and giving the user the choice of which option to use.
+#Options must be selected using their corresponding number, as expressed through the if/elif/else statements.
 def main():
     books = cm.Load_Books()
     while True:
@@ -18,9 +21,11 @@ def main():
         print("====================================")
         choice = input("Please select an option: ")
         if choice == "1":
+            #returns all of the books within the Inventory file linked through the core module.
             results = cm.View_Books(books)
             print(results.to_string(index=False))
         elif choice == "2":
+            #allows the user to create a new book entry into the Inventory file. A unique ID is automatically generated for the new entry.
             book_details = {
                 "Title": input("Enter Book Title: "),
                 "Author": input("Enter Author Name: "),
@@ -37,6 +42,7 @@ def main():
             books = cm.Add_Book(books, book_details)
             print("\nBook added successfully.")
         elif choice == "3":
+            #a search function to allow the user to search the Inventory file and return specific book entries.
             search_term = input("Enter book ID, title, author or series title: ")
             results = cm.Search_Books(books, search_term)
             if results.empty:
@@ -44,10 +50,13 @@ def main():
             else:
                 print(results.to_string(index=False))
         elif choice == "4":
+            #links to the update function outlined in the core module, to allow the user to update a book's details.
+            #searchable through the book's unique ID specifically, to prevent amending details to a similarly titled book.
             book_id = input("Enter Book ID to update: ")
             if book_id not in books["Book ID"].astype(str).values:
                 print("\nBook not found.")
             else:
+                #correct details must be re-inputted during this process, or those details will be deleted from the entry.
                 updated_details = {
                     "Title": input("Enter corrected title: "),
                     "Author": input("Enter corrected author: "),
@@ -64,6 +73,7 @@ def main():
                 books = cm.Update_Book(books, book_id, updated_details)
                 print("\nBook updated successfully.")
         elif choice == "5":
+            #allows the user to remove a book entry from the Inventory when it is no longer needed in the file.
             book_id = input("Enter Book ID to remove: ")
             if book_id not in books["Book ID"].astype(str).values:
                 print("\nBook not found.")
@@ -71,10 +81,12 @@ def main():
                 books = cm.Remove_Book(books, book_id)
                 print("Book removed successfully.")
         elif choice == "6":
+            #closes the application, but not the command line itself.
             print("Thank you for using the Home Library Management System!")
             break
         else:
             print("\nInvalid option. Please try again.")
 
+#The below allows the function defined above to run.
 if __name__ == "__main__":
     main()

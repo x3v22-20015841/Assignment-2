@@ -23,7 +23,7 @@ class Application(tk.Frame):
         )
         title.grid(row=0, column=0, columnspan=6, pady=15)
 
-        #Main buttons
+        #Main buttons, seen above the table of books within the application.
         tk.Button(
             self, text="View Books", width=15,
             command=self.view_books
@@ -46,10 +46,10 @@ class Application(tk.Frame):
         ).grid(row=1, column=4, padx=5, pady=10)
         tk.Button(
             self, text="Quit", width=15,
-            command=self.quit
+            command=self.master.destroy
         ).grid(row=1, column=5, padx=5, pady=10)
 
-        #Search field
+        #Search field - a textbox to allow users to enter keywords.
         tk.Label(self, text="Search:").grid(
             row=2, column=0, sticky=tk.E, padx=5
         )
@@ -105,11 +105,13 @@ class Application(tk.Frame):
             ]
             self.table.insert("", tk.END, values=values)
 
+#Links to the Load and View functions from the core module.
     def view_books(self):
         self.books = cm.Load_Books()
         results = cm.View_Books(self.books)
         self.display_books(results)
 
+#This builds the pop-out form that will be used by the Add and Update functions to allow users to enter book details into the application.
     def book_form(self, window_title, existing_details=None):
         window = tk.Toplevel(self.master)
         window.title(window_title)
@@ -183,6 +185,8 @@ class Application(tk.Frame):
 
         return result["details"]
 
+#Links back to the Add function from the core module, as well as using the form defined above,
+# to allow users to create new entries into the application.
     def add_book(self):
         book_details = self.book_form("Add New Book")
         if book_details is not None:
@@ -194,6 +198,7 @@ class Application(tk.Frame):
                 "Book added successfully."
             )
 
+#Links to the search function in the core module, as well as the search textbox defined above.
     def search_book(self):
         search_term = self.search_entry.get()
         results = cm.Search_Books(self.books, search_term)
@@ -204,6 +209,7 @@ class Application(tk.Frame):
                 "No books found."
             )
 
+#Links back to the update function in the core module, as well as the book form defined above.
     def update_book(self):
         selected = self.table.selection()
         if not selected:
@@ -241,6 +247,7 @@ class Application(tk.Frame):
                 "Book updated successfully."
             )
 
+#Remove function linking back to the Remove function in the core module, to allow users to remove entries no longer needed.
     def remove_book(self):
         selected = self.table.selection()
         if not selected:
@@ -265,6 +272,7 @@ class Application(tk.Frame):
                 "Book removed successfully."
             )
 
+#Runs the GUI application.
 root = tk.Tk()
 app = Application(master=root)
 root.mainloop()
