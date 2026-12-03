@@ -41,7 +41,7 @@ For every future use, always make sure that the command prompt is pointing at th
 
 <h2>Section 3: How To Use</h2>
 
-![Screenshot of the main menu for the text-based format.](Assignment-2/Screenshot_main.png)
+![Screenshot of the main menu for the text-based format.](/Screenshot_main.png "Screenshot of the main menu")
 
 The text-based format, once loaded (See Section 2 for how to load this), takes its input initially in the form of the number corresponding to each option.<br>For example: '1' brings up all of the books in the inventory and '2' asks you, step by step, for details of the book you wish to add and assigns it a unique ID in the background.
 
