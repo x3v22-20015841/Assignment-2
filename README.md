@@ -1,4 +1,5 @@
-<h1><div align="center"> A Python Home Library Book Management System in Two Formats: Text-based and Tkinter.</div align="center"></h1>  
+<h1><div align="center"> A Python Home Library Book Management System in Two Formats: Text-Based and Tkinter.</div align="center"></h1>
+
 <h2>Section 1: Project Description</h2>
 
 I designed and built a home library management system as a way to advance my family's existing book management system, which is a workbook of excel spreadsheets to track new books; where in the house each book is, or whether it is at university with myself or my siblings; when a book was last read and by whom; and which books we no longer have.
