@@ -18,27 +18,37 @@ Some features that I'm hoping to implement in the future include adding function
 
 <h2>Section 2: Install and Run</h2>
 
-Below is a guide to installing a running this application for the first time:
+Below is a guide to installing and running this application for the first time:
 
 <ol>
     <li>Download the repo files - particularly the core, text-based and GUI module files.</li>
         <ol>
             <li>If you will be pairing the application with your own pre-existing inventory file, use the import_uuid file to generate IDs for all of your existing logged books, adjusting the range to your list's current length.<br>(N.B: Unlike the range parameter in basic Python, range here is inclusive of the number given.)</li>
         </ol>
-    <li>Make sure that Pandas and openpyxl are installed to your device so that Python can find them when importing the core module.</li>
+    <li>Make sure that <strong>Pandas</strong> and <strong>openpyxl</strong> are installed to your device, using Python's <strong>pip install</strong> feature in your command line, so that Python can find them when importing the core module.</li>
+    <li>Open the core_module file either in an IDE, code editor or to edit in Notepad and replace the existing file path with the file path to your verson of the inventory file, or your own inventory file.</li>
     <li>If you are going straight to running the application using the provided inventory file, open your command line and point it at the folder holding the downloaded repo files (e.g: Downloads) before running Python.</li>
         <ol>
-            <li>Import the core_module file, then import whichever format you would prefer to run (cmd_ln_module or gui_base).</li>
-            <li>To open the management system when using the text-based format, use the command 'cmd_ln_module.main()'. The master window of the GUI format will open on importing the module.</li>
+            <li>To point the command line to a specific folder, use the command <strong>'cd'</strong>, followed by the name of the next folder along the file path, until you reach the relevant folder.</li>
+            <li>Import the core_module file and give it the name of 'cm', then import whichever format you would prefer to run (cmd_ln_module or gui_base).</li>
+            <li>To open the management system when using the text-based format, use the command <strong>'cmd_ln_module.main()'</strong>. The master window of the GUI format will open on importing the module.</li>
+            <li>When the GUI master window opens, maximise the window to see all application functions.</li>
         </ol>
     <li>If you are pairing the application with your own excel file, make sure that the file has the corresponding column titles.</li>
         <ol>
-            <li>Open the core_module file either in an IDE, code editor or to edit in Notepad and replace the existing file path with the file path to your inventory file.</li>
-            <li>Once this has been completed, follow step 3 and its substeps.</li>
+            <li>Once this has been completed, follow step 4 and its substeps.</li>
         </ol>
 </ol>
 
 For every future use, always make sure that the command prompt is pointing at the right directory before initialising Python.
+
+<h3><em>Screenshot examples from the instructions above:</em></h3>
+
+![Screenshot example of directing the command line to a folder.](/Screenshot-example-cd-path.png "Example cd directing") (See step 4.1.)
+
+![Screenshot of naming standard for core module import.](/Screenshot-import-core.png) (See step 4.2.)
+
+![Screenshot of command to initialise the text-based format of the application.](/Screenshot-initialise-text-app.png) (See step 4.3.)
 
 <h2>Section 3: How To Use</h2>
 
@@ -61,3 +71,5 @@ Option 3 will accept keywords that are included in one of the following columns:
 One quirk that I am already aware of and plan to fix in a future issue regards the update feature in the text-based format. When updating a book using the command line format, always re-input details that are not changing. Skipping fields by leaving them blank will delete the existing details from the field. This is not a problem in the GUI format, as the book to update is selected by highlighting it in the table view pane, so the existing details pre-populate in the book form.
 
 Another quirk lies in the Add_Book function. It automatically assigns unique IDs to new books, but does not display the ID as you are creating the book. To view the ID of the new book in either format of the application, you must either view all books and find the new book at the bottom of the list, or specifically search the new book based on details you have added.
+
+No Generative AI has been used in the creation and development of either this README or this repository.
