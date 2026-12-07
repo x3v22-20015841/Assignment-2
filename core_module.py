@@ -106,3 +106,11 @@ def Remove_Book(books, book_id):
 
     Save_Books(books)
     return books
+
+#The below is to test the time View Books takes to run.
+import time
+
+start = time.time()
+Load_Books()
+end = time.time()
+print("Time elapsed: %0.3f seconds." % (end-start))

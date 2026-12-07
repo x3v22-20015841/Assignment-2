@@ -2,6 +2,7 @@
 #No GenAI has been used in the development of this code.
 #
 import core_module as cm
+import time
 
 #Overall function to allow the text-based application to run within the command line,
 # printing the below menu as a list and giving the user the choice of which option to use.
@@ -22,8 +23,11 @@ def main():
         choice = input("Please select an option: ")
         if choice == "1":
             #returns all of the books within the Inventory file linked through the core module.
+            start = time.time()
             results = cm.View_Books(books)
             print(results.to_string(index=False))
+            end = time.time()
+            print("Time elapsed: %0.3f seconds." % (end-start))
         elif choice == "2":
             #allows the user to create a new book entry into the Inventory file. A unique ID is automatically generated for the new entry.
             book_details = {
@@ -49,6 +53,7 @@ def main():
                 print("\nNo books found.")
             else:
                 print(results.to_string(index=False))
+            print(time.process_time())
         elif choice == "4":
             #links to the update function outlined in the core module, to allow the user to update a book's details.
             #searchable through the book's unique ID specifically, to prevent amending details to a similarly titled book.
