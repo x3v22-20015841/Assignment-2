@@ -4,6 +4,7 @@
 import core_module as cm
 import tkinter as tk
 from tkinter import ttk, messagebox
+import time
 
 class Application(tk.Frame):
     def __init__(self, master=None):
