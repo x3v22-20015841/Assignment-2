@@ -8,7 +8,10 @@ import time
 # printing the below menu as a list and giving the user the choice of which option to use.
 #Options must be selected using their corresponding number, as expressed through the if/elif/else statements.
 def main():
+    start_load = time.time()
     books = bcm.Load_Books()
+    end_load = time.time()
+    print("Load Time Elapsed: %0.6f seconds." % (end_load-start_load))
     while True:
         print("\n====================================")
         print("  HOME LIBRARY MANAGEMENT SYSTEM")
@@ -27,7 +30,7 @@ def main():
             results = bcm.View_Books(books)
             print(results.to_string(index=False))
             end = time.time()
-            print("Time elapsed: %0.3f seconds." % (end-start))
+            print("View Books Time Elapsed: %0.6f seconds." % (end-start))
         elif choice == "2":
             #allows the user to create a new book entry into the Inventory file. A unique ID is automatically generated for the new entry.
             book_details = {
@@ -47,13 +50,15 @@ def main():
             print("\nBook added successfully.")
         elif choice == "3":
             #a search function to allow the user to search the Inventory file and return specific book entries.
+            start = time.process_time()
             search_term = input("Enter book ID, title, author or series title: ")
             results = bcm.Search_Books(books, search_term)
             if results.empty:
                 print("\nNo books found.")
             else:
                 print(results.to_string(index=False))
-            print(time.process_time())
+            end = time.process_time()
+            print("Search Time Elapsed: %0.6f seconds." % (end-start))
         elif choice == "4":
             #links to the update function outlined in the core module, to allow the user to update a book's details.
             #searchable through the book's unique ID specifically, to prevent amending details to a similarly titled book.

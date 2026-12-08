@@ -11,7 +11,10 @@ class Application(tk.Frame):
         super().__init__(master)
         self.master = master
         self.grid(sticky="nsew")
+        start_load = time.time()
         self.books = bcm.Load_Books()
+        end_load = time.time()
+        print("Load Time Elapsed: %0.6f seconds." % (end_load-start_load))
         self.master.title("HOME LIBRARY MANAGEMENT SYSTEM")
         self.master.geometry("1100x600")
         self.createWidgets()
@@ -94,6 +97,14 @@ class Application(tk.Frame):
         table_frame.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(3, weight=1)
         self.grid_columnconfigure(0, weight=1)
+        self.time_label = tk.Label(
+            self,
+            text="Execution time will appear here",
+            font=("Arial", 10)
+        )
+        self.time_label.grid(
+            row=4, column=0, columnspan=6, pady=5
+        )
         bcm.View_Books(self.books)
 
     def display_books(self, books):
@@ -108,9 +119,15 @@ class Application(tk.Frame):
 
 #Links to the Load and View functions from the core module.
     def view_books(self):
+        start = time.time()
         self.books = bcm.Load_Books()
         results = bcm.View_Books(self.books)
         self.display_books(results)
+        end = time.time()
+        elapsed = end-start
+        self.time_label.config(
+            text=f"View Books Time Elapsed: {elapsed:.6f} seconds."
+        )
 
 #This builds the pop-out form that will be used by the Add and Update functions to allow users to enter book details into the application.
     def book_form(self, window_title, existing_details=None):
@@ -201,8 +218,14 @@ class Application(tk.Frame):
 
 #Links to the search function in the core module, as well as the search textbox defined above.
     def search_book(self):
+        start = time.process_time()
         search_term = self.search_entry.get()
         results = bcm.Search_Books(self.books, search_term)
+        end = time.process_time()
+        elapsed = end-start
+        self.time_label.config(
+            text=f"Search Time Elapsed: {elapsed:.6f} seconds."
+        )
         self.display_books(results)
         if results.empty:
             messagebox.showinfo(
