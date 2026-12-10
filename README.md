@@ -44,15 +44,15 @@ For every future use, always make sure that the command prompt is pointing at th
 
 <h3><em>Screenshot examples from the instructions above:</em></h3>
 
-![Screenshot example of directing the command line to a folder.](/Screenshot-example-cd-path.png "Example cd directing") (See step 4.1.)
+![Screenshot example of directing the command line to a folder.](/Images//Screenshot-example-cd-path.png "Example cd directing") (See step 4.1.)
 
-![Screenshot of naming standard for core module import.](/Screenshot-import-core.png) (See step 4.2.)
+![Screenshot of naming standard for core module import.](/Images//Screenshot-import-core.png) (See step 4.2.)
 
-![Screenshot of command to initialise the text-based format of the application.](/Screenshot-initialise-text-app.png) (See step 4.3.)
+![Screenshot of command to initialise the text-based format of the application.](/Images//Screenshot-initialise-text-app.png) (See step 4.3.)
 
 <h2>Section 3: How To Use</h2>
 
-![Screenshot of the main menu for the text-based format.](/Screenshot_main.png "Screenshot of the main menu")
+![Screenshot of the main menu for the text-based format.](/Images//Screenshot_main.png "Screenshot of the main menu")
 
 The text-based format, once loaded (See Section 2 for how to load this), takes its input initially in the form of the number corresponding to each option.<br>For example: '1' brings up all of the books in the inventory and '2' asks you, step by step, for details of the book you wish to add and assigns it a unique ID in the background.
 
